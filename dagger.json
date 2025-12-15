@@ -1,0 +1,8 @@
+{
+  "name": "sysreptoru-w-dagger",
+  "engineVersion": "v0.19.8",
+  "sdk": {
+    "source": "typescript"
+  },
+  "source": "deploy/w-dagger"
+}

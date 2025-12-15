@@ -1,0 +1,20 @@
+{
+  "type": "module",
+  "dagger": {
+    "runtime": "bun"
+  },
+  "#": {
+    "dev:dbs-up:vv": "dagger -vvc 'dbs-up | up'",
+    "stop-all-composed": "docker rm -f $(docker ps -q --filter \"label=com.docker.compose.project\")"
+  },
+  "dependencies": {
+    "zod": "catalog:base"
+  },
+  "devDependencies": {
+    "@dagger.io/dagger": "catalog:deploy",
+    "@types/bun": "catalog:base",
+    "typescript": "catalog:base"
+  },
+  "#TODO": [
+  ]
+}

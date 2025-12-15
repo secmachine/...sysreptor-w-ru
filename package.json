@@ -1,0 +1,68 @@
+{
+  "name": "sysreptoru",
+  "version": "25104.2512.0-exp",
+  "private": true,
+  "scripts": {
+    "repo:i": "pnpm i",
+    "sops-wrapper": "pnpm -s --filter @repo/scripts run with-sops-wrapper",
+    "sops-age-env-cmd": "pnpm -s --filter @repo/scripts run sops-age-env-cmd",
+    "sops-init-agekey": "pnpm -s --filter @repo/scripts run sops-init-agekey",
+    "build": "turbo run build",
+    "clean": "turbo run clean",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "check-types": "turbo run check-types",
+    "gh:auth": "gh auth login --scopes 'read:packages'",
+    "dev:dbs-up:dag": "dagger -vc 'dbs-up | up'",
+    "clean:deps": "rm pnpm-lock.yaml; pnpm store prune; pnpm run purge:deps-cache",
+    "purge:deps-cache": "find . -type d \\( -name \"node_modules\" -o -name \".turbo\" \\) -prune -exec rm -rf '{}' +",
+    "purge:node-modules-w-find": "find . -type d -name \"node_modules\" -prune -exec rm -rf '{}' +"
+  },
+  "imports": {
+    "#monoroot/": "./"
+  },
+  "dependencies": {
+    "turbo-kitchen-tsconfigs_": "github:vercel/turborepo#path:/examples/kitchen-sink/packages/config-typescript"
+  },
+  "devDependencies": {
+    "turbo": "latest",
+    "ts-standard": "catalog:base",
+    "@clack/prompts": "catalog:base",
+    "arktype": "catalog:base",
+    "@types/bun": "catalog:base",
+    "@dagger.io/dagger": "catalog:deploy"
+  },
+  "pnpm": {
+    "overrides": {
+      "@rspack/core": "catalog:rstack",
+      "react": "catalog:react",
+      "react-dom": "catalog:react",
+      "@types/react": "catalog:react",
+      "@types/react-dom": "catalog:react"
+    }
+  },
+  "packageManager": "pnpm@10.25.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": "^10",
+    "bun": "please-use-pnpm",
+    "npm": "please-use-pnpm",
+    "yarn": "please-use-pnpm"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "warn"
+    }
+  },
+  "workspaces": [
+    "deploy/*",
+    "contents/*",
+    "scripts/*"
+  ]
+}

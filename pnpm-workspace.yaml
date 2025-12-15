@@ -1,0 +1,53 @@
+packages:
+  - deploy/*
+
+catalogs:
+  base:
+    "@clack/prompts": alpha
+    "@types/bun": latest
+    "@types/node": latest
+    "bun-types": latest
+    node: ^24.0.0
+    typescript: latest
+    "ts-standard": latest
+    arktype: latest
+    zod: latest
+    nanoid: ~5.1.5
+    nanostores: latest
+    "@tailwindcss/cli": latest
+    rimraf: latest
+    clsx: latest
+
+  deploy:  
+    "@dagger.io/dagger": latest
+
+  rstack:
+    "@rspack/core": beta
+    "@rsbuild/core": beta
+    "html-rspack-plugin": latest
+    "@rsbuild/plugin-react": latest
+    "@rsbuild/plugin-type-check": latest
+    "@rsbuild/plugin-rem": latest
+    "@rsbuild/plugin-svgr": latest
+    "@rsbuild/plugin-sass": latest
+    "@rsbuild/plugin-toml": latest
+    "@rsbuild/plugin-mdx": latest
+    "rsbuild-plugin-tailwindcss": latest
+
+  wc:
+    lit: latest
+    "@lit/context": latest
+    "@lit/react": latest
+    "@lit/reactive-element": latest
+    "@lit-labs/preact-signals": latest
+    "@lit-labs/virtualizer": latest
+
+  app-unified:
+    hono: latest
+
+  react:
+    react: latest
+    react-dom: latest
+    "@types/react": latest
+    "@types/react-dom": latest
+    "@preact/signals-react": latest
